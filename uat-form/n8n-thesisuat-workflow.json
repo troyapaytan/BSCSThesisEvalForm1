@@ -1,0 +1,197 @@
+{
+  "id": "THESISUAT2026001",
+  "name": "THESIS_UAT_RESULTS",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "thesisuat",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [-240, 120],
+      "id": "a1b2c3d4-1111-4000-8000-000000000001",
+      "name": "Webhook UAT",
+      "webhookId": "b7c8d9e0-2222-4000-8000-000000000001"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "body.pdfFile",
+        "options": {
+          "fileName": "UAT_Report.pdf",
+          "mimeType": "application/pdf"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [0, 120],
+      "id": "a1b2c3d4-1111-4000-8000-000000000002",
+      "name": "Convert PDF to Binary",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "name": "=UAT_{{ $('Webhook UAT').item.json.body.participant.affiliation }}_{{ $('Webhook UAT').item.json.body.participant.name }}_{{ $now.format('yyyy-MM-dd_HHmm') }}.pdf",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1b5UC23UmIzNCuxB-I5U-2o99gAn3qDb5",
+          "mode": "list",
+          "cachedResultName": "EXPERT_PRE_EVAL",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1b5UC23UmIzNCuxB-I5U-2o99gAn3qDb5"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [240, 120],
+      "id": "a1b2c3d4-1111-4000-8000-000000000003",
+      "name": "Upload UAT PDF",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "tn5JkzmU4kBQ4LZJ",
+          "name": "mr.ramen"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1yT1x4-5uXjkXKI__Y2ZnP0ZC1rhPLIlMr0ko-ZRwRjo",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 856229174,
+          "mode": "list",
+          "cachedResultName": "UAT_Web_Responses"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $('Webhook UAT').item.json.body.submittedAt || $now.toISO() }}",
+            "Name": "={{ $('Webhook UAT').item.json.body.participant.name }}",
+            "Role": "={{ $('Webhook UAT').item.json.body.participant.role }}",
+            "Affiliation": "={{ $('Webhook UAT').item.json.body.participant.affiliation }}",
+            "Literature_Background": "={{ $('Webhook UAT').item.json.body.participant.hasLiteratureBackground }}",
+            "Sampled_Items": "={{ ($('Webhook UAT').item.json.body.summary.sampledItemIds || []).join(', ') }}",
+            "Tagalog_Item": "={{ $('Webhook UAT').item.json.body.evaluations[0]?.item?.id || '' }}",
+            "Tagalog_LA": "={{ $('Webhook UAT').item.json.body.evaluations[0]?.scores?.linguisticAccuracy ?? '' }}",
+            "Tagalog_CA": "={{ $('Webhook UAT').item.json.body.evaluations[0]?.scores?.culturalAuthenticity ?? '' }}",
+            "Tagalog_CO": "={{ $('Webhook UAT').item.json.body.evaluations[0]?.scores?.comprehensibility ?? '' }}",
+            "Tagalog_CM": "={{ $('Webhook UAT').item.json.body.evaluations[0]?.scores?.completeness ?? '' }}",
+            "Tagalog_Avg": "={{ $('Webhook UAT').item.json.body.evaluations[0]?.averageScore ?? '' }}",
+            "Pilipino_Item": "={{ $('Webhook UAT').item.json.body.evaluations[1]?.item?.id || '' }}",
+            "Pilipino_LA": "={{ $('Webhook UAT').item.json.body.evaluations[1]?.scores?.linguisticAccuracy ?? '' }}",
+            "Pilipino_CA": "={{ $('Webhook UAT').item.json.body.evaluations[1]?.scores?.culturalAuthenticity ?? '' }}",
+            "Pilipino_CO": "={{ $('Webhook UAT').item.json.body.evaluations[1]?.scores?.comprehensibility ?? '' }}",
+            "Pilipino_CM": "={{ $('Webhook UAT').item.json.body.evaluations[1]?.scores?.completeness ?? '' }}",
+            "Pilipino_Avg": "={{ $('Webhook UAT').item.json.body.evaluations[1]?.averageScore ?? '' }}",
+            "Filipino_Item": "={{ $('Webhook UAT').item.json.body.evaluations[2]?.item?.id || '' }}",
+            "Filipino_LA": "={{ $('Webhook UAT').item.json.body.evaluations[2]?.scores?.linguisticAccuracy ?? '' }}",
+            "Filipino_CA": "={{ $('Webhook UAT').item.json.body.evaluations[2]?.scores?.culturalAuthenticity ?? '' }}",
+            "Filipino_CO": "={{ $('Webhook UAT').item.json.body.evaluations[2]?.scores?.comprehensibility ?? '' }}",
+            "Filipino_CM": "={{ $('Webhook UAT').item.json.body.evaluations[2]?.scores?.completeness ?? '' }}",
+            "Filipino_Avg": "={{ $('Webhook UAT').item.json.body.evaluations[2]?.averageScore ?? '' }}",
+            "Passage_Mean": "={{ $('Webhook UAT').item.json.body.summary.passageMeanScore }}",
+            "Usability": "={{ $('Webhook UAT').item.json.body.uatRatings.usability }}",
+            "Readability": "={{ $('Webhook UAT').item.json.body.uatRatings.readability }}",
+            "Educational_Utility": "={{ $('Webhook UAT').item.json.body.uatRatings.educationalUtility }}",
+            "Overall_Satisfaction": "={{ $('Webhook UAT').item.json.body.uatRatings.overallSatisfaction }}",
+            "UAT_Mean": "={{ $('Webhook UAT').item.json.body.summary.uatMeanScore }}",
+            "Flagged_Count": "={{ $('Webhook UAT').item.json.body.summary.flaggedPassagesCount }}",
+            "Error_Details": "={{ JSON.stringify(($('Webhook UAT').item.json.body.evaluations || []).filter(e => e.errorAnalysis).map(e => ({ id: e.item.id, ...e.errorAnalysis }))) }}",
+            "Qualitative_Feedback": "={{ $('Webhook UAT').item.json.body.uatRatings.qualitativeFeedback || '' }}",
+            "PDF_Link": "={{ $json.webViewLink || '' }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [480, 120],
+      "id": "a1b2c3d4-1111-4000-8000-000000000004",
+      "name": "Append UAT Row",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Cu5xovN85XxqGDPA",
+          "name": "SUKIBOT"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"response\": \"SUCCESS\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [720, 120],
+      "id": "a1b2c3d4-1111-4000-8000-000000000005",
+      "name": "Respond Success"
+    }
+  ],
+  "connections": {
+    "Webhook UAT": {
+      "main": [
+        [
+          {
+            "node": "Convert PDF to Binary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert PDF to Binary": {
+      "main": [
+        [
+          {
+            "node": "Upload UAT PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload UAT PDF": {
+      "main": [
+        [
+          {
+            "node": "Append UAT Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append UAT Row": {
+      "main": [
+        [
+          {
+            "node": "Respond Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,12 @@
+services:
+  thesis-uat-form:
+    build: .
+    container_name: thesis-uat-form
+    restart: unless-stopped
+    networks:
+      - caddy_network
+
+networks:
+  caddy_network:
+    external: true
+    name: n8n-docker-caddy_default

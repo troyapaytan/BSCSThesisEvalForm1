@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap');
+
+:root {
+  --color-bg: #faf7f2;
+  --color-surface: rgba(255, 253, 249, 0.92);
+  --color-border: #e6dec8;
+  --color-text: #1f1a17;
+  --color-text-muted: #5e544b;
+  --color-primary: #0038a8;
+  --color-primary-hover: #002b82;
+  --color-gold: #b45309;
+  --color-gold-soft: #fef6e4;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-error: #b91c1c;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --shadow-sm: 0 1px 3px rgba(31, 26, 23, 0.05);
+  --shadow-md: 0 4px 16px rgba(31, 26, 23, 0.06);
+  --shadow-lg: 0 12px 36px rgba(31, 26, 23, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Warm archival parchment ambient mesh */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(180, 83, 9, 0.06) 0%, transparent 52%),
+    radial-gradient(ellipse at 85% 18%, rgba(0, 56, 168, 0.055) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 85%, rgba(217, 119, 6, 0.045) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+h1, h2 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--color-text);
+}
+
+h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+p {
+  line-height: 1.65;
+}
+
+button {
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: rgba(0, 56, 168, 0.14);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d6cbb5;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8aa8f;
+}
