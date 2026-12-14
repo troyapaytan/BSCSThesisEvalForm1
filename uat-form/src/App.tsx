@@ -34,7 +34,7 @@ import UatDocument from './components/UatDocument';
 import { translations, type Lang } from './locales/translations';
 import './App.css';
 
-const STORAGE_KEY = 'thesis_uat_form_state_v4';
+const STORAGE_KEY = 'thesis_uat_form_state_v5';
 
 const INITIAL_PARTICIPANT: ParticipantInfo = {
   name: '',
